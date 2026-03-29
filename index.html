@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Para sayo 💕</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffd6e7;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 2;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #d63384;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    p {
+      font-size: 1.4rem;
+      color: #444;
+      animation: fadeIn 2s ease;
+      min-height: 40px;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background-color: #ff69b4;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .heart {
+      position: absolute;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh); opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Isang maikling mensahe para sa iyo</h1>
+  <p id="message"></p>
+  <button onclick="showTodayMessage()">Open it</button>
+</div>
+
+<script>
+  const messages = [
+    "Day 1 : You're ready for this week Paula, you're going to handle everything 💪",
+    "Day 2 : I'm proud of you, you keep going like a queen 👑",
+    "Day 3 : You may be always late, but you'll always be on time for success. 🔥",
+    "Day 4 : You're stronger than you think. You're enough 💖",
+    "Day 5 : Look at what you have already accomplished ✨",
+    "Day 6 : Ember and Tigger look at you with admiration because you fight for them too 🌟",
+    "Day 7 : Even when it's tough, you hold on ❤️",
+    "Day 8 : You are brilliant and it shows in your work. 💼",
+    "Day 9 : You're not here by chance, you deserve your place 💘",
+    "Day 10 : No matter the outcome, I'm proud of you every day. 💕"
+  ];
+
+  function getWorkDayIndex() {
+    const startDate = new Date(2026, 2, 31); // 31 mars 2026
+    const today = new Date();
+
+    if (today < startDate) return -1;
+
+    let count = 0;
+    let current = new Date(startDate);
+
+    while (current <= today) {
+      const day = current.getDay();
+      if (day !== 0 && day !== 6) {
+        count++;
+      }
+      current.setDate(current.getDate() + 1);
+    }
+
+    return count - 1;
+  }
+
+  function showTodayMessage() {
+    const index = getWorkDayIndex();
+    const messageElement = document.getElementById("message");
+
+    if (index === -1) {
+      messageElement.innerText = "Your journey starts soon 💕";
+      return;
+    }
+
+    if (index >= messages.length) {
+      messageElement.innerText = "All my messages for you are already unlocked 💕";
+      return;
+    }
+
+    messageElement.innerText = messages[index];
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    const emojis = ["😘", "🥰", "💪", "👑", "🔥"];
+    heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
